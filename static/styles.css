@@ -948,6 +948,64 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
   background: var(--bg-hover);
 }
 
+.google-sug-item:active,
+.ac-item:active {
+  transform: scale(0.99);
+  background: var(--accent-soft);
+}
+
+.google-search-dropdown.has-selection .google-sug-item:not(.sug-selected),
+.ac-dropdown.has-selection .ac-item:not(.sug-selected) {
+  opacity: 0.42;
+  transition: opacity 0.14s ease;
+}
+
+.google-sug-item.sug-selected,
+.ac-item.sug-selected {
+  background: var(--accent-soft) !important;
+  box-shadow: inset 3.5px 0 0 var(--accent);
+  animation: sugSelectPulse 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sug-check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-left: 6px;
+  animation: sugCheckPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes sugSelectPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sugCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .google-sug-left {
   display: flex;
   align-items: center;
@@ -3150,6 +3208,38 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
   }
 
   /* Homepage & SERP mobile ergonomics (desktop > 768px untouched) */
+  .explore-layout.is-home::before {
+    flex: 0.20 1 0px;
+  }
+  .explore-layout.is-home::after {
+    flex: 1.80 1 0px;
+  }
+  .explore-layout.is-home .google-hero-brand {
+    max-height: 180px;
+    overflow: hidden;
+    transition: max-height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, margin-bottom 0.26s ease;
+  }
+  .explore-layout.is-home.mobile-search-focused {
+    padding-top: 8px;
+  }
+  .explore-layout.is-home.mobile-search-focused::before {
+    flex: 0 0 0px;
+  }
+  .explore-layout.is-home.mobile-search-focused .google-hero-brand {
+    max-height: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    pointer-events: none;
+  }
+  .google-search-dropdown {
+    max-height: min(320px, 44dvh);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kinship-picker input,
+  .filter-field input {
+    scroll-margin-top: 72px;
+  }
   .google-wordmark {
     font-size: clamp(36px, 11vw, 48px);
   }

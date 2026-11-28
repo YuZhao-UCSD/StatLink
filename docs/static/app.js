@@ -1127,10 +1127,39 @@
   let activeSugIdx = -1;
   let typedBeforeArrows = "";
 
+  function isMobileViewport() {
+    return Boolean(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+  }
+
+  function animateDropdownSelect(container, itemEl, onDone) {
+    if (!container || !itemEl) {
+      onDone();
+      return;
+    }
+    if (container.dataset.selecting === "1") return;
+    container.dataset.selecting = "1";
+    container.classList.add("has-selection");
+    itemEl.classList.add("sug-selected");
+    if (!itemEl.querySelector(".sug-check-badge")) {
+      const badge = document.createElement("span");
+      badge.className = "sug-check-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = "✓";
+      itemEl.appendChild(badge);
+    }
+    setTimeout(() => {
+      delete container.dataset.selecting;
+      container.classList.remove("has-selection");
+      onDone();
+    }, 190);
+  }
+
   function closeMainSearchDropdown() {
     const drop = document.getElementById("mainSearchDropdown");
     const wrap = document.getElementById("mainSearchBoxWrap");
     if (drop) {
+      delete drop.dataset.selecting;
+      drop.classList.remove("has-selection");
       drop.classList.add("hidden");
       drop.innerHTML = "";
     }
@@ -1141,9 +1170,13 @@
   function submitMainSearch(queryText) {
     sugReqSeq++; // invalidate any in-flight suggestion fetch
     closeMainSearchDropdown();
+    document.getElementById("exploreLayout")?.classList.remove("mobile-search-focused");
     const q = (queryText || "").trim();
     const mainInp = document.getElementById("mainSearchInput");
-    if (mainInp) mainInp.value = q;
+    if (mainInp) {
+      mainInp.value = q;
+      if (isMobileViewport()) mainInp.blur();
+    }
     document.getElementById("clearSearchBtn")?.classList.toggle("hidden", !q);
     state.query = q;
     if (!q) state.browseMode = true;
@@ -2335,11 +2368,20 @@
         .join("");
       drop.classList.remove("hidden");
       drop.querySelectorAll(".ac-item").forEach((el) => {
-        el.addEventListener("click", () => applySchoolFilter(el.dataset.school));
+        el.addEventListener("mousedown", (ev) => ev.preventDefault());
+        el.addEventListener("click", () => {
+          animateDropdownSelect(drop, el, () => {
+            if (isMobileViewport()) inp.blur();
+            applySchoolFilter(el.dataset.school);
+          });
+        });
       });
     }, 180);
 
-    inp.addEventListener("focus", () => fetchSchools(inp.value.trim()));
+    inp.addEventListener("focus", () => {
+      if (isMobileViewport()) setTimeout(() => inp.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+      fetchSchools(inp.value.trim());
+    });
     inp.addEventListener("input", () => {
       clearBtn.classList.toggle("hidden", !inp.value);
       fetchSchools(inp.value.trim());
@@ -2403,8 +2445,12 @@
           .join("");
         drop.classList.remove("hidden");
         drop.querySelectorAll(".ac-item").forEach((el) => {
+          el.addEventListener("mousedown", (ev) => ev.preventDefault());
           el.addEventListener("click", () => {
-            applyAncestorFilter(Number(el.dataset.pid), el.dataset.pname);
+            animateDropdownSelect(drop, el, () => {
+              if (isMobileViewport()) inp.blur();
+              applyAncestorFilter(Number(el.dataset.pid), el.dataset.pname);
+            });
           });
         });
       } catch (err) {
@@ -2413,6 +2459,7 @@
     }, 180);
 
     inp.addEventListener("focus", () => {
+      if (isMobileViewport()) setTimeout(() => inp.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
       const val = inp.value.trim();
       if (val.length >= 2) fetchAncestors(val);
     });
@@ -2510,13 +2557,20 @@
         .join("");
       drop.classList.remove("hidden");
       drop.querySelectorAll(".ac-item").forEach((el) => {
+        el.addEventListener("mousedown", (ev) => ev.preventDefault());
         el.addEventListener("click", () => {
-          drop.classList.add("hidden");
-          onSelect(Number(el.dataset.pid), el.dataset.pname);
+          animateDropdownSelect(drop, el, () => {
+            drop.classList.add("hidden");
+            if (isMobileViewport()) inp.blur();
+            onSelect(Number(el.dataset.pid), el.dataset.pname);
+          });
         });
       });
     }, 200);
 
+    inp.addEventListener("focus", () => {
+      if (isMobileViewport()) setTimeout(() => inp.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    });
     inp.addEventListener("input", doLookup);
   }
 
@@ -2586,9 +2640,13 @@
         mainWrap?.classList.add("dropdown-open");
 
         mainDrop.querySelectorAll(".google-sug-item").forEach((el) => {
-          el.addEventListener("mousedown", (ev) => {
-            ev.preventDefault();
-            submitMainSearch(el.dataset.q || mainInp.value);
+          el.addEventListener("mousedown", (ev) => ev.preventDefault());
+          el.addEventListener("click", () => {
+            const qVal = el.dataset.q || mainInp.value;
+            mainInp.value = qVal;
+            animateDropdownSelect(mainDrop, el, () => {
+              submitMainSearch(qVal);
+            });
           });
         });
       } catch (err) {
@@ -2608,9 +2666,22 @@
     });
 
     mainInp.addEventListener("focus", () => {
+      if (isMobileViewport()) {
+        document.getElementById("exploreLayout")?.classList.add("mobile-search-focused");
+        setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
+      }
       if (mainInp.value.trim().length >= 2 && mainDrop.classList.contains("hidden")) {
         fetchMainSuggestions();
       }
+    });
+
+    mainInp.addEventListener("blur", () => {
+      if (!isMobileViewport()) return;
+      setTimeout(() => {
+        if (document.activeElement !== mainInp && mainDrop.dataset.selecting !== "1") {
+          document.getElementById("exploreLayout")?.classList.remove("mobile-search-focused");
+        }
+      }, 220);
     });
 
     mainInp.addEventListener("keydown", (e) => {
