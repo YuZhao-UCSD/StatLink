@@ -3208,12 +3208,6 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
   }
 
   /* Homepage & SERP mobile ergonomics (desktop > 768px untouched) */
-  .explore-layout.is-home::before {
-    flex: 0.20 1 0px;
-  }
-  .explore-layout.is-home::after {
-    flex: 1.80 1 0px;
-  }
   .explore-layout.is-home .google-hero-brand {
     max-height: 180px;
     overflow: hidden;
@@ -3224,6 +3218,9 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
   }
   .explore-layout.is-home.mobile-search-focused::before {
     flex: 0 0 0px;
+  }
+  .explore-layout.is-home.mobile-search-focused::after {
+    flex: 2 1 0px;
   }
   .explore-layout.is-home.mobile-search-focused .google-hero-brand {
     max-height: 0;
