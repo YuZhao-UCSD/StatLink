@@ -2667,8 +2667,10 @@
 
     mainInp.addEventListener("focus", () => {
       if (isMobileViewport()) {
-        document.getElementById("exploreLayout")?.classList.add("mobile-search-focused");
-        setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
+        if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: "instant" });
+        requestAnimationFrame(() => {
+          document.getElementById("exploreLayout")?.classList.add("mobile-search-focused");
+        });
       }
       if (mainInp.value.trim().length >= 2 && mainDrop.classList.contains("hidden")) {
         fetchMainSuggestions();
