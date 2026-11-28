@@ -3271,6 +3271,18 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
     flex-wrap: wrap;
     gap: 10px;
   }
+  .explore-layout.has-results.filters-open .search-hero {
+    position: relative;
+    top: auto;
+  }
+  .inline-filters-inner {
+    padding: 0;
+    margin: 0;
+  }
+  .explore-layout.has-results .inline-filters-panel {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
   .inline-sort-wrap {
     flex: 1 1 100%;
   }
@@ -3358,7 +3370,7 @@ body:not([data-active-view="explore"]) .topbar-logo-btn {
   .explore-layout.has-results .search-hero-bar .serp-home-logo {
     font-size: 19px;
   }
-  .explore-layout.has-results .search-hero-bar .main-search-box-wrap {
+  .explore-layout.has-results .search-hero-bar .search-box-wrap {
     flex: 1 1 100%;
     order: 2;
   }
