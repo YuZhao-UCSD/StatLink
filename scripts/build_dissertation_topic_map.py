@@ -128,7 +128,7 @@ MSC2020_FINE_TAXONOMY = [
     ("sequential monte carlo & abc", "65C05", 0, r"\b(sequential\s+monte\s+carlo|particle\s+filter\w*|particle\s+mcmc|approximate\s+bayesian\s+computat\w*|abc\s+method|likelihood[\-\s]free\s+infer\w*)\b"),
     ("variational inference", "62F15", 0, r"\b(variational\s+(?:infer|bayes|approximat|method)|mean[\-\s]field\s+variational|laplace\s+approximat\w*|expectation\s+propagation|inla\b)\b"),
     ("conformal prediction", "62G15", 0, r"\b(conformal\s+predict\w*|conformal\s+infer\w*|distribution[\-\s]free\s+predict\w*|split\s+conformal|prediction\s+set\w*)\b"),
-    ("confidence regions & uq", "62F25", 0, r"\b(confidence\s+(?:band|region|interval|set)\w*|prediction\s+interval\w*|tolerance\s+interval\w*|uncertainty\s+quantificat\w*|calibrat\w*\s+predict\w*)\b"),
+    ("confidence regions & uncertainty", "62F25", 0, r"\b(confidence\s+(?:band|region|interval|set)\w*|prediction\s+interval\w*|tolerance\s+interval\w*|uncertainty\s+quantificat\w*|calibrat\w*\s+predict\w*)\b"),
     ("extreme value theory", "62G32", 0, r"\b(extreme\s+value\w*|tail\s+index|tail\s+infer\w*|peaks\s+over\s+threshold|generalized\s+pareto|max[\-\s]stable|heavy[\-\s]tail\w*)\b"),
     ("order statistics & records", "62G30", 0, r"\b(order\s+statistic\w*|record\s+value\w*|l[\-\s]statistic\w*|spacings\s+statistic\w*|ranked\s+set\s+sampl\w*)\b"),
     ("information theory & geometry", "62B11", 0, r"\b(information\s+geometr\w*|kullback[\-\s]leibler|f[\-\s]divergence|shannon\s+entropy|mutual\s+information|minimum\s+description\s+length|fisher[\-\s]rao|scoring\s+rule\w*)\b"),
